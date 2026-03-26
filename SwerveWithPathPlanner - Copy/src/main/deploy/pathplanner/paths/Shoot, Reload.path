@@ -1,0 +1,72 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.3198239436628922,
+        "y": 5.999102112671031
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 1.3302660606287935,
+        "y": 6.184668948931007
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 0.6531161971830994,
+        "y": 6.39830985915493
+      },
+      "prevControl": {
+        "x": 1.1612835162719561,
+        "y": 6.363069256047136
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [
+    {
+      "fieldPosition": {
+        "x": 4.5,
+        "y": 4.0
+      },
+      "rotationOffset": 0.0,
+      "minWaypointRelativePos": 0.35,
+      "maxWaypointRelativePos": 0.35,
+      "name": "Point Towards Zone"
+    }
+  ],
+  "eventMarkers": [
+    {
+      "name": "Intake",
+      "waypointRelativePos": 0.5881104033970276,
+      "endWaypointRelativePos": null,
+      "command": null
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 3.5,
+    "maxAcceleration": 7.0,
+    "maxAngularVelocity": 540,
+    "maxAngularAcceleration": 720,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 43.958373323990116
+  },
+  "reversed": false,
+  "folder": "Paths for Left Auto",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 125.7760777181855
+  },
+  "useDefaultConstraints": false
+}

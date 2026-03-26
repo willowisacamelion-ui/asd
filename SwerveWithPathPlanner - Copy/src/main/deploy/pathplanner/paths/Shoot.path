@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 0.6211795774647895,
+        "y": 6.39830985915493
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 0.25426107006254783,
+        "y": 6.549467394381252
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.4834683098648225,
+        "y": 4.817447183100028
+      },
+      "prevControl": {
+        "x": 1.219970926330853,
+        "y": 4.594492911405806
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.5,
+    "maxAcceleration": 7.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 158.58703052512823
+  },
+  "reversed": false,
+  "folder": "Paths for Left Auto",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 43.26429541107149
+  },
+  "useDefaultConstraints": true
+}
