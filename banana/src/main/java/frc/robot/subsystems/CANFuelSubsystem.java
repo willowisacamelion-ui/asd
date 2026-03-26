@@ -11,13 +11,21 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkMaxConfig;
 
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class CANFuelSubsystem extends SubsystemBase {
   private static final double kConfigEpsilon = 1e-9;
+
+  private enum AutoAction {
+    STOP,
+    INTAKE,
+    EJECT,
+    SPIN_UP,
+    LAUNCH
+  }
 
   private final SparkMax feederRoller;
   private final SparkMax intakeLauncherRoller;
@@ -35,6 +43,7 @@ public class CANFuelSubsystem extends SubsystemBase {
   private double intakeFeederVoltage = INTAKING_FEEDER_VOLTAGE;
   private double launchFeederVoltage = LAUNCHING_FEEDER_VOLTAGE;
   private double spinUpFeederVoltage = SPIN_UP_FEEDER_VOLTAGE;
+  private AutoAction autoAction = AutoAction.STOP;
 
   public CANFuelSubsystem() {
     intakeLauncherRoller = new SparkMax(INTAKE_LAUNCHER_MOTOR_ID, MotorType.kBrushless);
@@ -131,13 +140,23 @@ public class CANFuelSubsystem extends SubsystemBase {
   }
 
   public Command launchCommand() {
-    return runEnd(this::launch, this::stop);
+    return runOnce(() -> autoAction = AutoAction.LAUNCH);
   }
 
   public Command spinUpCommand() {
-    return Commands.sequence(
-        run(this::spinUp).withTimeout(SPIN_UP_SECONDS),
-        run(this::launch));
+    return runOnce(() -> autoAction = AutoAction.SPIN_UP);
+  }
+
+  public Command intakeCommand() {
+    return runOnce(() -> autoAction = AutoAction.INTAKE);
+  }
+
+  public Command ejectCommand() {
+    return runOnce(() -> autoAction = AutoAction.EJECT);
+  }
+
+  public Command stopCommand() {
+    return runOnce(() -> autoAction = AutoAction.STOP);
   }
 
   @Override
@@ -174,6 +193,30 @@ public class CANFuelSubsystem extends SubsystemBase {
           launcherConfig,
           ResetMode.kNoResetSafeParameters,
           PersistMode.kNoPersistParameters);
+    }
+
+    if (DriverStation.isDisabled()) {
+      stop();
+      autoAction = AutoAction.STOP;
+    } else if (DriverStation.isAutonomousEnabled()) {
+      switch (autoAction) {
+        case INTAKE:
+          intake();
+          break;
+        case EJECT:
+          eject();
+          break;
+        case SPIN_UP:
+          spinUp();
+          break;
+        case LAUNCH:
+          launch();
+          break;
+        case STOP:
+        default:
+          stop();
+          break;
+      }
     }
 
     SmartDashboard.putNumber("Shooter Target RPM", launchRpm);

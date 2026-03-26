@@ -14,6 +14,7 @@ import com.pathplanner.lib.auto.NamedCommands;
 import com.pathplanner.lib.commands.FollowPathCommand;
 
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -53,10 +54,10 @@ public class RobotContainer {
     public RobotContainer() {
         NamedCommands.registerCommand("Launch", ballSubsystem.launchCommand());
         NamedCommands.registerCommand("SpinUp", ballSubsystem.spinUpCommand());
-        NamedCommands.registerCommand("Eject", ballSubsystem.runOnce(ballSubsystem::eject));
-        NamedCommands.registerCommand("Intake", ballSubsystem.runOnce(ballSubsystem::intake));
-        NamedCommands.registerCommand("Stop", ballSubsystem.runOnce(ballSubsystem::stop));
-        autoChooser = AutoBuilder.buildAutoChooser("Tests");
+        NamedCommands.registerCommand("Eject", ballSubsystem.ejectCommand());
+        NamedCommands.registerCommand("Intake", ballSubsystem.intakeCommand());
+        NamedCommands.registerCommand("Stop", ballSubsystem.stopCommand());
+        autoChooser = AutoBuilder.buildAutoChooser("Left Auto");
         SmartDashboard.putData("Auto Mode", autoChooser);
 
         configureBindings();
@@ -80,6 +81,10 @@ public class RobotContainer {
         // R2 + L1 or L2 can be combined freely since motors are set independently.
 
         ballSubsystem.setDefaultCommand(ballSubsystem.run(() -> {
+            if (DriverStation.isAutonomousEnabled()) {
+                return;
+            }
+
             boolean feederIntake = joystick.L1().getAsBoolean();
             boolean feederEject  = joystick.L2().getAsBoolean();
             boolean launcherRun  = joystick.R2().getAsBoolean();
